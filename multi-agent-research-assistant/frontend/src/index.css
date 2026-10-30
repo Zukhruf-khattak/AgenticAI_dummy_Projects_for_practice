@@ -1,0 +1,234 @@
+/*
+ * src/index.css — Global Styles & Modern Light Design System
+ * ==========================================================
+ * Crisp light theme aesthetics with tailored slate and indigo tokens.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Layer ──────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --color-bg-primary:   #f8fafc;    /* Clean soft slate canvas */
+    --color-bg-card:      #ffffff;    /* Pure white card surface */
+    --color-bg-elevated:  #ffffff;    /* Elevated modals / popups */
+    --color-border:       #e2e8f0;    /* Slate 200 border */
+    --color-text-primary: #0f172a;    /* Slate 900 primary text */
+    --color-text-muted:   #64748b;    /* Slate 500 muted text */
+    --color-brand:        #4f46e5;    /* Indigo 600 brand */
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Custom Light Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+/* ─── Component Layer ─────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Card Surfaces */
+  .card {
+    @apply bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm transition-all;
+  }
+
+  .card-elevated {
+    @apply bg-white border border-slate-200 rounded-2xl p-6 shadow-md;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 
+           hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm
+           transition-all duration-200 disabled:opacity-50 
+           disabled:cursor-not-allowed focus:outline-none 
+           focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white 
+           hover:bg-slate-50 text-slate-700 font-semibold rounded-xl 
+           border border-slate-200 shadow-sm transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-slate-300;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-slate-600 
+           hover:text-slate-900 hover:bg-slate-100 rounded-xl 
+           transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-red-50 
+           hover:bg-red-100 text-red-600 font-semibold rounded-xl 
+           border border-red-200 transition-all duration-200;
+  }
+
+  /* Input fields */
+  .input {
+    @apply w-full px-4 py-2.5 bg-white border border-slate-300 
+           rounded-xl text-slate-900 placeholder-slate-400 shadow-sm
+           focus:outline-none focus:ring-2 focus:ring-indigo-500/20 
+           focus:border-indigo-600 transition-all duration-200;
+  }
+
+  /* Status badge */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 
+           rounded-full text-xs font-semibold;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply text-lg font-bold text-slate-900;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-slate-200;
+  }
+
+  /* Agent event item in timeline */
+  .agent-event {
+    @apply flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 
+           border border-slate-200/80 shadow-sm animate-fade-in;
+  }
+
+  /* Source card */
+  .source-card {
+    @apply p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm
+           hover:border-indigo-300 hover:shadow-md transition-all duration-200;
+  }
+}
+
+/* ─── Utility Layer ───────────────────────────────────────────────────────── */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 
+           bg-clip-text text-transparent;
+  }
+
+  .glow-primary {
+    box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.2);
+  }
+}
+
+/* ─── Markdown Content Light Styling ─────────────────────────────────────── */
+.prose {
+  color: #334155;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.prose h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose h2 {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.prose h3 {
+  font-size: 1.1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+
+.prose ul, .prose ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose li {
+  margin-bottom: 0.35rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.prose th {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.prose td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.prose blockquote {
+  border-left: 4px solid #6366f1;
+  padding-left: 1rem;
+  color: #475569;
+  font-style: italic;
+  margin-bottom: 1rem;
+}

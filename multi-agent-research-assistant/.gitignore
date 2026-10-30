@@ -1,0 +1,110 @@
+# =============================================================================
+# Multi-Agent Research Assistant — .gitignore
+# =============================================================================
+# This file tells Git which files and directories to ignore.
+# Never commit secrets, build artifacts, or environment-specific files.
+
+# ─── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# mypy / type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ─── Node / Frontend ─────────────────────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+*.local
+.pnp
+.pnp.js
+
+# Vite
+frontend/dist/
+frontend/.vite/
+
+# ─── Environment Variables ────────────────────────────────────────────────────
+# NEVER commit .env files — they contain real secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+frontend/.env
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
+# Ignore Docker override files with local secrets
+docker-compose.override.yml
+
+# ─── IDE / Editor ────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+*.log
+logs/
+*.pid
+
+# ─── Database ────────────────────────────────────────────────────────────────
+*.db
+*.sqlite3
+
+# ─── Uploads / User Data ─────────────────────────────────────────────────────
+# Document uploads should not be committed
+backend/uploads/
+backend/data/
+
+# ─── Alembic ─────────────────────────────────────────────────────────────────
+# Auto-generated migration scripts are committed, but not __pycache__
+backend/alembic/__pycache__/
+
+# ─── Misc ────────────────────────────────────────────────────────────────────
+*.bak
+*.tmp
+.cache/
