@@ -1,6 +1,7 @@
 from typing import Any, List, Optional
 from langchain_core.documents import Document
 
+from backend.config import IS_VERCEL, GOOGLE_API_KEY
 from backend.rag.vectorstore import get_or_create_vectorstore
 
 
@@ -50,4 +51,12 @@ def retrieve_knowledge(
         persist_directory=persist_directory,
         embedding_function=embedding_function,
     )
+    if IS_VERCEL and persist_directory is None and GOOGLE_API_KEY:
+        try:
+            if vectorstore._collection.count() == 0:
+                from backend.rag.build_index import build_knowledge_index
+
+                build_knowledge_index()
+        except Exception:
+            pass
     return vectorstore.similarity_search(query, k=k)
